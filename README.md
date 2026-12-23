@@ -1,20 +1,23 @@
-
 # RAG Evaluation System
 
-A Retrieval-Augmented Generation (RAG) application that processes documents, retrieves relevant information using semantic search, generates context-aware answers using an LLM, and evaluates the quality of generated responses.
+A document-based Retrieval-Augmented Generation (RAG) application that allows users to upload documents, retrieve relevant information through semantic search, and generate context-aware answers using a Large Language Model (LLM).
 
-## Features
+The system also evaluates retrieval and response quality using multiple RAG evaluation metrics.
 
-- Multi-format document ingestion (PDF, DOCX, TXT, MD)
-- Text extraction and preprocessing
-- Sentence-aware text chunking with overlap
-- Semantic embeddings using Sentence Transformers
-- Vector storage and similarity search using ChromaDB
-- Context-based answer generation using Groq LLM
-- RAG evaluation using multiple metrics
-- REST API integration using FastAPI
+## Key Features
 
-## Architecture
+- Multi-format document ingestion (PDF, DOCX, TXT, MD).
+- Text extraction, cleaning, and preprocessing.
+- Sentence-aware text chunking with overlap.
+- Semantic embeddings using Sentence Transformers.
+- Persistent vector storage using ChromaDB.
+- Similarity-based document retrieval.
+- Context-aware answer generation using Groq LLM.
+- RAG evaluation using multiple quality metrics.
+- REST API development using FastAPI.
+- Interactive frontend using Streamlit.
+
+## System Architecture
 
 1. Document Upload
 2. File Validation
@@ -25,51 +28,76 @@ A Retrieval-Augmented Generation (RAG) application that processes documents, ret
 7. Semantic Retrieval
 8. Prompt Construction
 9. LLM Response Generation
-10. RAG Evaluation
-
-## Evaluation Metrics
-
-- Context Precision
-- Context Recall
-- Faithfulness
-- Answer Relevancy
+10. Retrieval and Response Evaluation
 
 ## Technologies Used
 
-- Python
-- FastAPI
-- ChromaDB
-- Sentence Transformers
-- Groq API
-- Hugging Face
-- Uvicorn
+- **Programming Language:** Python
+- **Frontend:** Streamlit
+- **Backend:** FastAPI
+- **Vector Database:** ChromaDB
+- **Embedding Model:** Sentence Transformers (all-MiniLM-L6-v2)
+- **LLM:** Groq API
+- **Document Processing:** PyPDF, python-docx
+- **Environment Management:** Python venv, python-dotenv
+- **API Server:** Uvicorn
 
-## Project Setup
+## Project Structure
 
-Clone the repository:
-
-```bash
-git clone https://github.com/YOUR_USERNAME/rag_evaluation_system.git
-cd rag_evaluation_system
+```text
+rag_evaluation_system/
+│
+├── src/
+│   ├── api.py
+│   ├── validators.py
+│   ├── document_processor.py
+│   ├── text_processor.py
+│   ├── embedding_generator.py
+│   ├── vector_store.py
+│   ├── ingestion.py
+│   ├── retriever.py
+│   ├── prompt_template.py
+│   ├── llm.py
+│   ├── rag_pipeline.py
+│   └── evaluation.py
+│
+├── app.py
+├── test_ingestion.py
+├── test_vector.py
+├── test_evaluation.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-Create and activate a virtual environment:
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/NishaK23/rag-evaluation-system.git
+cd rag-evaluation-system
+```
+
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Windows PowerShell:
+Activate it on Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
+
+### 4. Configure Environment Variables
 
 Create a `.env` file in the project root:
 
@@ -77,26 +105,69 @@ Create a `.env` file in the project root:
 GROQ_API_KEY=your_groq_api_key
 ```
 
-## Run the Application
+Replace the placeholder with your Groq API key.
 
-Start the FastAPI server:
+## Running the Application
+
+The application uses a FastAPI backend and a Streamlit frontend.
+
+### 1. Start the FastAPI Backend
 
 ```bash
 uvicorn src.api:app --reload
 ```
 
-Open the API documentation:
+Backend URL:
 
-http://127.0.0.1:8000/docs
+`http://127.0.0.1:8000`
+
+### 2. Start the Streamlit Frontend
+
+Open another terminal, activate the virtual environment, and run:
+
+```bash
+streamlit run app.py
+```
+
+The frontend will open at:
+
+`http://localhost:8501`
+
+### 3. API Documentation
+
+FastAPI interactive documentation:
+
+`http://127.0.0.1:8000/docs`
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | / | API health check |
-| POST | /ask | Generate an answer |
-| POST | /evaluate | Generate and evaluate an answer |
+| GET | `/` | API health check |
+| POST | `/upload` | Upload and ingest a document |
+| POST | `/ask` | Generate an answer from retrieved context |
+| POST | `/evaluate` | Evaluate retrieval and generated response quality |
 
-## Evaluation
+## RAG Evaluation Metrics
 
-The system evaluates retrieved context and generated responses using four metrics. Scores are intended as experimental quality indicators and may vary depending on the document, question, and evaluation method.
+The system evaluates retrieval and answer quality using four metrics:
+
+- **Context Precision:** Measures the relevance of retrieved document chunks.
+- **Context Recall:** Checks whether expected information is present in the retrieved context.
+- **Faithfulness:** Evaluates whether generated answers are supported by the retrieved context.
+- **Answer Relevancy:** Measures how relevant the generated answer is to the user's question.
+
+The evaluation implementation uses keyword-based checks and LLM-based scoring as experimental quality indicators. These scores are not intended to represent standardized benchmark results.
+
+## Future Improvements
+
+- Improve retrieval accuracy through advanced retrieval strategies.
+- Add support for larger document collections.
+- Enhance evaluation with standardized RAG evaluation frameworks.
+- Deploy the application for public access.
+
+## Author
+
+**Nisha K.**
+
+GitHub: https://github.com/NishaK23
