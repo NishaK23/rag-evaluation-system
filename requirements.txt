@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+chromadb
+sentence-transformers
+pypdf
+python-docx
+pandas
+numpy
+groq
+python-dotenv
+python-multipart
+streamlit
+requests
