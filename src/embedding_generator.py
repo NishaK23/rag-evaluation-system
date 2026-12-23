@@ -1,15 +1,18 @@
-from sentence_transformers import SentenceTransformer
+import numpy as np
+from langchain_huggingface import HuggingFaceEmbeddings
 
-model=SentenceTransformer("all-MiniLM-L6-v2")
-#Loads the pre-trained embedding model.
+embedding_model = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/all-MiniLM-L6-v2",
+    model_kwargs={"device": "cpu"},
+    encode_kwargs={"normalize_embeddings": True}
+)
 
-#converting one statement into numerics
+
 def generate_embedding(text):
-    embedding=model.encode(text)
-    #.encode() converts the input text into a numerical vector.
-    return embedding
+    embedding = embedding_model.embed_query(text)
+    return np.array(embedding, dtype=np.float32)
 
-#converting batches of chunks
+
 def generate_embeddings(chunks):
-    embeddings=model.encode(chunks)
-    return embeddings
+    embeddings = embedding_model.embed_documents(chunks)
+    return np.array(embeddings, dtype=np.float32)
